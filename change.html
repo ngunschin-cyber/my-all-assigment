@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculate Change</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 50px;
+      background-color: #f0f0f0;
+    }
+
+    .box {
+      background-color: white;
+      padding: 30px;
+      max-width: 400px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    h2 {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-size: 16px;
+    }
+
+    input[type="number"] {
+      padding: 5px;
+      margin-left: 10px;
+      width: 100px;
+    }
+
+    button {
+      padding: 5px 10px;
+      margin-left: 10px;
+      cursor: pointer;
+    }
+
+    #output {
+      margin-top: 20px;
+      font-family: monospace;
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Calculate Change</h2>
+    <form id="changeForm">
+      <label for="amount">Enter Amount:</label>
+      <input type="number" id="amount" required>
+      <button type="submit">Submit</button>
+    </form>
+    <div id="output"></div>
+  </div>
+
+  <script>
+    document.getElementById("changeForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+      let amount = parseInt(document.getElementById("amount").value);
+      let notes = [100, 50, 20, 10, 5, 1];
+      let result = "Change breakdown:\n";
+      
+      notes.forEach(note => {
+        let count = Math.floor(amount / note);
+        if (count > 0) {
+          result += note + " x " + count + "\n";
+        }
+        amount %= note;
+      });
+
+      document.getElementById("output").innerText = result;
+    });
+  </script>
+</body>
+</html>
